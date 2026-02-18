@@ -1,17 +1,36 @@
 {
   "name": "jarvis",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Personal AI Assistant - Voice & Text",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs",
-    "test": "tests"
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "jarvis": "./bin/jarvis.js"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc",
+    "dev": "ts-node --esm src/index.ts",
+    "test:ollama": "node --loader ts-node/esm src/test-ollama.ts",
+    "test": "echo \"Tests not configured yet\"",
+    "lint": "echo \"Linting not configured yet\"",
+    "typecheck": "tsc --noEmit"
   },
-  "keywords": [],
+  "keywords": [
+    "ai",
+    "assistant",
+    "jarvis",
+    "voice",
+    "ollama",
+    "cli"
+  ],
   "author": "Marcelo",
   "license": "MIT",
-  "type": "commonjs"
+  "devDependencies": {
+    "@types/node": "^25.2.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }
