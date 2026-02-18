@@ -3,7 +3,7 @@
 **Status:** Draft
 **Author:** @pm (Morgan)
 **Created:** 2026-02-17
-**Version:** 0.1.0
+**Version:** 0.2.0
 
 ---
 
@@ -156,29 +156,149 @@ Users need a unified AI assistant that:
 
 ---
 
-## 6. Platform Specifications
+## 6. Visual Interface (UI/UX)
 
-### 6.1 Web Application
+### 6.1 Design Philosophy
+
+**Style:** Iron Man Jarvis-inspired holographic interface
+- Blue holographic color palette
+- Concentric circles and particle effects
+- Liquid metal audio visualizer
+- Futuristic, clean, premium feel
+
+### 6.2 Core Visual Element: The Orb
+
+The central interface is an animated **Orb** that represents Jarvis:
+
+```
+        ╭──────────────╮
+       ╱                ╲
+      │    ✦ JARVIS ✦    │    ← Glowing core
+      │   ◯ ◯ ◯ ◯ ◯ ◯   │    ← Concentric rings
+       ╲                ╱
+        ╰──────────────╯
+             ║║║║║              ← Audio wave bars
+```
+
+### 6.3 Visual States
+
+| State | Visual Behavior | Description |
+|-------|-----------------|-------------|
+| **Idle** | Gentle pulse + slow rotation | Star/orb breathing softly, rings rotating slowly |
+| **Listening** | Liquid metal waves | Audio visualizer reacting to user's voice amplitude |
+| **Processing** | Fast rotation + particles | Rings spin faster, particles orbit around |
+| **Speaking** | Liquid metal + glow | Audio visualizer for Jarvis voice, increased glow |
+| **Error** | Red pulse | Brief red flash, then return to idle |
+
+### 6.4 Liquid Metal Audio Visualizer
+
+When voice is active (user speaking OR Jarvis speaking):
+
+```
+     ▁▂▃▅▆▇█▇▆▅▃▂▁
+    ╱               ╲
+   │   ◉ JARVIS ◉   │
+    ╲               ╱
+     ▁▂▄▆█▆▄▂▁▂▄▆█
+```
+
+**Behavior:**
+- Bars react in real-time to audio amplitude
+- Smooth, fluid motion (like liquid mercury/metal)
+- Color shifts from blue to cyan based on intensity
+- Morphs organically, never sharp/jagged
+
+### 6.5 Color Palette
+
+| Element | Color | Hex |
+|---------|-------|-----|
+| Primary (Core) | Electric Blue | `#00D4FF` |
+| Secondary (Rings) | Deep Blue | `#0066CC` |
+| Accent (Active) | Cyan Glow | `#00FFFF` |
+| Background | Dark Navy | `#0A1628` |
+| Text | White/Light Blue | `#E0F7FF` |
+| Error | Soft Red | `#FF4444` |
+| Success | Teal | `#00CC88` |
+
+### 6.6 Animation Specifications
+
+| Animation | Duration | Easing |
+|-----------|----------|--------|
+| Idle pulse | 2s loop | ease-in-out |
+| Ring rotation | 8s loop | linear |
+| State transition | 300ms | ease-out |
+| Audio bars | 50ms update | linear |
+| Particle float | 4s loop | ease-in-out |
+
+### 6.7 Technical Implementation
+
+**Web (Canvas/WebGL):**
+- Three.js or PixiJS for 3D orb rendering
+- Web Audio API for audio visualization
+- GSAP for smooth animations
+- Shader effects for glow/particles
+
+**Mobile (React Native):**
+- React Native Skia for high-performance 2D
+- Reanimated 3 for 60fps animations
+- Native audio amplitude extraction
+- Lottie for complex pre-rendered animations
+
+### 6.8 Responsive Behavior
+
+| Screen Size | Orb Size | Layout |
+|-------------|----------|--------|
+| Mobile | 150-200px | Centered, full-width below |
+| Tablet | 250-300px | Centered, chat beside |
+| Desktop | 300-400px | Left panel orb, right panel chat |
+
+### 6.9 Interaction Zones
+
+```
+┌─────────────────────────────────────┐
+│                                     │
+│         ╭─────────────╮             │
+│        │   ◉ JARVIS   │  ← Tap to talk
+│         ╰─────────────╯             │
+│                                     │
+│  ▁▂▃▅▆▇█▇▆▅▃▂▁  ← Audio visualizer  │
+│                                     │
+├─────────────────────────────────────┤
+│  💬 Conversation history            │
+│  ─────────────────────────          │
+│  User: Hello Jarvis                 │
+│  Jarvis: Hello! How can I help?     │
+│                                     │
+├─────────────────────────────────────┤
+│  [🎤]  Type a message...    [Send]  │
+└─────────────────────────────────────┘
+```
+
+---
+
+## 7. Platform Specifications
+
+### 7.1 Web Application
 - **Framework:** Next.js 14+ (App Router)
 - **Styling:** Tailwind CSS
 - **State:** Zustand
 - **Voice:** Web Speech API
 - **PWA:** Installable, offline capable
 
-### 6.2 Mobile Application
+### 7.2 Mobile Application
 - **Framework:** React Native / Expo
 - **Voice:** Native speech APIs
 - **Background:** Background task execution
 - **Notifications:** Push for reminders
 
-### 6.3 CLI (Development/Power Users)
+### 7.3 CLI (Development/Power Users)
 - **Runtime:** Node.js
 - **Framework:** Commander.js / Oclif
 - **Voice:** Optional (system TTS)
 
 ---
 
-## 7. MVP Scope (Phase 1)
+## 8. MVP Scope (Phase 1)
 
 ### In Scope
 - [ ] CLI with text interaction
@@ -196,20 +316,21 @@ Users need a unified AI assistant that:
 
 ---
 
-## 8. Epics Breakdown
+## 9. Epics Breakdown
 
 | Epic | Description | Priority |
 |------|-------------|----------|
 | EPIC-001 | Core AI Engine | P0 - Critical |
 | EPIC-002 | CLI Interface | P0 - Critical |
 | EPIC-003 | Task Execution Framework | P1 - High |
-| EPIC-004 | Web Application | P2 - Medium |
-| EPIC-005 | Voice Integration | P2 - Medium |
-| EPIC-006 | Mobile Application | P3 - Low |
+| EPIC-004 | Visual Interface (Orb + Audio Visualizer) | P1 - High |
+| EPIC-005 | Web Application | P2 - Medium |
+| EPIC-006 | Voice Integration | P2 - Medium |
+| EPIC-007 | Mobile Application | P3 - Low |
 
 ---
 
-## 9. Risks & Mitigations
+## 10. Risks & Mitigations
 
 | Risk | Impact | Probability | Mitigation |
 |------|--------|-------------|------------|
@@ -220,7 +341,7 @@ Users need a unified AI assistant that:
 
 ---
 
-## 10. Open Questions
+## 11. Open Questions
 
 1. **Authentication:** How to handle user identity across platforms?
 2. **Sync:** Real-time sync of conversations across devices?
@@ -229,7 +350,7 @@ Users need a unified AI assistant that:
 
 ---
 
-## 11. References
+## 12. References
 
 - [Ollama Documentation](https://ollama.ai/docs)
 - [Groq API](https://groq.com)
@@ -243,3 +364,4 @@ Users need a unified AI assistant that:
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 0.1.0 | 2026-02-17 | @pm | Initial draft |
+| 0.2.0 | 2026-02-17 | @pm | Added Visual Interface (Section 6) - Iron Man Jarvis style with liquid metal audio visualizer |
