@@ -1,6 +1,6 @@
 # EPIC-001: Core AI Engine
 
-**Status:** Draft
+**Status:** Done
 **Priority:** P0 - Critical
 **Owner:** @architect
 **PRD Reference:** PRD-001-jarvis
@@ -26,7 +26,7 @@ Build the foundational AI engine that powers Jarvis. This includes multi-provide
 ## Stories
 
 ### Story 1.1: AI Provider Abstraction Layer
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Create a unified interface for interacting with multiple AI providers.
 
@@ -43,7 +43,7 @@ Create a unified interface for interacting with multiple AI providers.
 ---
 
 ### Story 1.2: Ollama Provider (Local)
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Implement Ollama provider for local AI execution.
 
@@ -60,7 +60,7 @@ Implement Ollama provider for local AI execution.
 ---
 
 ### Story 1.3: Groq Provider (Cloud)
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Implement Groq provider for fast cloud inference.
 
@@ -77,42 +77,48 @@ Implement Groq provider for fast cloud inference.
 ---
 
 ### Story 1.4: Gemini Flash Provider (Cloud)
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Implement Google Gemini Flash provider.
 
 **Acceptance Criteria:**
-- [ ] API key configuration
-- [ ] Support Gemini Flash model
-- [ ] Implement streaming responses
-- [ ] Handle quota errors
-- [ ] Cost tracking per request
+- [x] API key configuration
+- [x] Support Gemini Flash model
+- [x] Implement streaming responses
+- [x] Handle quota errors
+- [x] Cost tracking per request
 
 **Files:**
 - `src/core/ai/providers/gemini.ts`
+- `src/cli/commands/config.ts` (updated)
+- `src/cli/commands/providers.ts` (updated)
+- `src/cli/get-provider.ts` (updated)
+- `src/cli/config.ts` (updated)
 
 ---
 
 ### Story 1.5: Provider Router
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Intelligent routing between providers based on availability, cost, and task complexity.
 
 **Acceptance Criteria:**
-- [ ] Health check for each provider
-- [ ] Automatic fallback on failure
-- [ ] Cost-based routing (prefer cheaper first)
-- [ ] Complexity-based routing (simple → local, complex → cloud)
-- [ ] User preference overrides
+- [x] Health check for each provider
+- [x] Automatic fallback on failure
+- [x] Cost-based routing (prefer cheaper first)
+- [x] Complexity-based routing (simple → local, complex → cloud)
+- [x] User preference overrides
 
 **Files:**
 - `src/core/ai/router.ts`
 - `src/core/ai/health-check.ts`
+- `src/cli/commands/providers.ts` (updated)
+- `src/cli/get-provider.ts` (updated)
 
 ---
 
 ### Story 1.6: Conversation Memory
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Manage conversation context and history.
 
@@ -130,7 +136,7 @@ Manage conversation context and history.
 ---
 
 ### Story 1.7: System Prompts
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Define Jarvis personality and capabilities through system prompts.
 

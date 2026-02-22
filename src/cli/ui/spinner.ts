@@ -56,6 +56,8 @@ export function spinnerError(message?: string): void {
 export function stopSpinner(): void {
   if (currentSpinner) {
     currentSpinner.stop();
+    // Clear any residual text on the line
+    process.stdout.write('\r\x1b[K');
     currentSpinner = null;
   }
 }

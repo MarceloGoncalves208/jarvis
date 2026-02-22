@@ -3,36 +3,30 @@
  * Quick question without entering chat mode
  */
 
-import { providerRegistry } from '../../core/ai/index.js';
 import { getSystemPrompt } from '../../core/prompts/system.js';
-import { colors, jarvisSays, errorMessage } from '../ui/colors.js';
-import { jarvisThinking, stopSpinner } from '../ui/spinner.js';
+import { colors, errorMessage } from '../ui/colors.js';
+import { renderMarkdown } from '../ui/renderer.js';
+import { getProvider } from '../get-provider.js';
 
 /**
  * Ask a single question and exit
  */
 export async function askQuestion(question: string): Promise<void> {
-  // Check provider
-  const provider = providerRegistry.get('ollama');
+  const provider = getProvider();
   if (!provider) {
-    console.log(errorMessage('Nenhum provedor de IA configurado'));
+    console.log(errorMessage('Configure primeiro: jarvis config setup'));
     process.exit(1);
   }
 
-  // Check availability
   const isAvailable = await provider.isAvailable();
   if (!isAvailable) {
-    console.log(errorMessage('Ollama não está rodando!'));
-    console.log(colors.muted('  Inicie com: ollama serve'));
+    console.log(errorMessage(`${provider.name} não disponível`));
     process.exit(1);
   }
 
-  // Get response with streaming
-  const spinner = jarvisThinking();
+  // Get response
   try {
-    process.stdout.write(`${colors.primary('JARVIS:')} `);
-    stopSpinner();
-
+    let fullResponse = '';
     for await (const chunk of provider.chatStream(
       [{ role: 'user', content: question }],
       {
@@ -40,11 +34,13 @@ export async function askQuestion(question: string): Promise<void> {
         temperature: 0.7,
       }
     )) {
-      process.stdout.write(chunk.content);
+      fullResponse += chunk.content;
     }
-    console.log('\n');
+
+    // Show response with markdown rendering
+    console.log(`\n${colors.primary('JARVIS:')}`);
+    console.log(renderMarkdown(fullResponse.trim()));
   } catch (error) {
-    stopSpinner();
     console.log(
       errorMessage(error instanceof Error ? error.message : 'Erro desconhecido')
     );

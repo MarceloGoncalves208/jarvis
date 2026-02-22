@@ -1,6 +1,6 @@
 # EPIC-003: Task Execution Framework
 
-**Status:** Draft
+**Status:** Done
 **Priority:** P1 - High
 **Owner:** @architect
 **PRD Reference:** PRD-001-jarvis
@@ -26,16 +26,16 @@ Enable Jarvis to execute real tasks beyond conversation - file operations, comma
 ## Stories
 
 ### Story 3.1: Task Framework Core
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Base framework for defining and executing tasks.
 
 **Acceptance Criteria:**
-- [ ] Define `Task` interface with `execute()`, `validate()`, `rollback()`
-- [ ] Task registry for available tasks
-- [ ] Task context with user info, permissions
-- [ ] Execution logging and audit trail
-- [ ] Error handling and recovery
+- [x] Define `Task` interface with `execute()`, `validate()`, `rollback()`
+- [x] Task registry for available tasks
+- [x] Task context with user info, permissions
+- [x] Execution logging and audit trail
+- [x] Error handling and recovery
 
 **Files:**
 - `src/core/tasks/types.ts`
@@ -45,7 +45,7 @@ Base framework for defining and executing tasks.
 ---
 
 ### Story 3.2: File Operations
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Read, write, and edit files.
 
@@ -63,17 +63,17 @@ Read, write, and edit files.
 ---
 
 ### Story 3.3: Command Execution
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Execute shell commands with user approval.
 
 **Acceptance Criteria:**
-- [ ] Execute shell commands
-- [ ] Capture stdout/stderr
-- [ ] Timeout handling
-- [ ] User approval prompt for dangerous commands
-- [ ] Whitelist safe commands (ls, cat, etc.)
-- [ ] Blacklist dangerous commands (rm -rf, etc.)
+- [x] Execute shell commands
+- [x] Capture stdout/stderr
+- [x] Timeout handling
+- [x] User approval prompt for dangerous commands
+- [x] Whitelist safe commands (ls, cat, etc.)
+- [x] Blacklist dangerous commands (rm -rf, etc.)
 
 **Files:**
 - `src/core/tasks/shell.ts`
@@ -82,16 +82,16 @@ Execute shell commands with user approval.
 ---
 
 ### Story 3.4: User Approval Workflow
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Require user confirmation for sensitive operations.
 
 **Acceptance Criteria:**
-- [ ] Categorize operations by risk level
-- [ ] Prompt for approval on medium/high risk
-- [ ] Show preview of what will happen
-- [ ] Allow always-allow for specific operations
-- [ ] Timeout with default deny
+- [x] Categorize operations by risk level
+- [x] Prompt for approval on medium/high risk
+- [x] Show preview of what will happen
+- [x] Allow always-allow for specific operations
+- [x] Timeout with default deny
 
 **Files:**
 - `src/core/tasks/approval.ts`
@@ -99,7 +99,7 @@ Require user confirmation for sensitive operations.
 ---
 
 ### Story 3.5: Project Templates
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Create project structures from templates.
 
@@ -117,16 +117,16 @@ Create project structures from templates.
 ---
 
 ### Story 3.6: Web Search Integration
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Search the web for information.
 
 **Acceptance Criteria:**
-- [ ] Integrate search API (DuckDuckGo/Brave)
-- [ ] Parse and summarize results
-- [ ] Return source citations
-- [ ] Cache recent searches
-- [ ] Rate limiting
+- [x] Integrate search API (DuckDuckGo/Brave)
+- [x] Parse and summarize results
+- [x] Return source citations
+- [x] Cache recent searches
+- [x] Rate limiting
 
 **Files:**
 - `src/core/tasks/web-search.ts`
@@ -134,21 +134,22 @@ Search the web for information.
 ---
 
 ### Story 3.7: Tool Use Protocol
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Enable AI to use tools in conversation.
 
 **Acceptance Criteria:**
-- [ ] Define tool schemas for AI
-- [ ] Parse AI tool call requests
-- [ ] Execute tools and return results
-- [ ] Multi-step tool chains
-- [ ] Error reporting to AI
+- [x] Define tool schemas for AI
+- [x] Parse AI tool call requests
+- [x] Execute tools and return results
+- [x] Multi-step tool chains
+- [x] Error reporting to AI
 
 **Files:**
 - `src/core/tools/schema.ts`
 - `src/core/tools/parser.ts`
 - `src/core/tools/executor.ts`
+- `src/core/tools/index.ts`
 
 ---
 

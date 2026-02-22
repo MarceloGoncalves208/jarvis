@@ -1,6 +1,6 @@
 # EPIC-004: Visual Interface (Orb + Audio Visualizer)
 
-**Status:** Draft
+**Status:** InProgress
 **Priority:** P1 - High
 **Owner:** @ux-design-expert
 **PRD Reference:** PRD-001-jarvis, Section 6
@@ -49,7 +49,7 @@ Create the signature visual interface for Jarvis - an animated orb with Iron Man
 ## Stories
 
 ### Story 4.1: Orb Core Component
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Create the central glowing orb with pulsing animation.
 
@@ -67,7 +67,7 @@ Create the central glowing orb with pulsing animation.
 ---
 
 ### Story 4.2: Concentric Rings
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Animated rings orbiting the core.
 
@@ -84,7 +84,7 @@ Animated rings orbiting the core.
 ---
 
 ### Story 4.3: Particle System
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Floating particles around the orb.
 
@@ -101,7 +101,7 @@ Floating particles around the orb.
 ---
 
 ### Story 4.4: Audio Visualizer - Liquid Metal
-**Points:** 8 | **Status:** Draft
+**Points:** 8 | **Status:** Done
 
 Real-time audio visualization with liquid metal effect.
 
@@ -122,7 +122,7 @@ Real-time audio visualization with liquid metal effect.
 ---
 
 ### Story 4.5: State Machine
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Manage visual states and transitions.
 
@@ -176,7 +176,7 @@ Native mobile rendering with React Native Skia.
 ---
 
 ### Story 4.8: Shared Animation Core
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Platform-agnostic animation logic.
 

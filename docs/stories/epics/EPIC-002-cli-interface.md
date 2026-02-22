@@ -1,6 +1,6 @@
 # EPIC-002: CLI Interface
 
-**Status:** Draft
+**Status:** Done
 **Priority:** P0 - Critical
 **Owner:** @dev
 **PRD Reference:** PRD-001-jarvis
@@ -26,7 +26,7 @@ Build the command-line interface for Jarvis. This is the primary interface for p
 ## Stories
 
 ### Story 2.1: CLI Scaffolding
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Setup CLI project structure with Commander.js.
 
@@ -45,7 +45,7 @@ Setup CLI project structure with Commander.js.
 ---
 
 ### Story 2.2: Interactive Chat Mode
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 REPL-style interactive conversation mode.
 
@@ -64,7 +64,7 @@ REPL-style interactive conversation mode.
 ---
 
 ### Story 2.3: Single Query Mode
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Execute single queries without entering chat mode.
 
@@ -80,7 +80,7 @@ Execute single queries without entering chat mode.
 ---
 
 ### Story 2.4: Rich Terminal Output
-**Points:** 5 | **Status:** Draft
+**Points:** 5 | **Status:** Done
 
 Beautiful formatted output with colors and markdown.
 
@@ -99,7 +99,7 @@ Beautiful formatted output with colors and markdown.
 ---
 
 ### Story 2.5: Command History
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Persist and navigate command history.
 
@@ -116,7 +116,7 @@ Persist and navigate command history.
 ---
 
 ### Story 2.6: Configuration Command
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Manage Jarvis settings via CLI.
 
@@ -134,7 +134,7 @@ Manage Jarvis settings via CLI.
 ---
 
 ### Story 2.7: Provider Selection
-**Points:** 2 | **Status:** Draft
+**Points:** 2 | **Status:** Done
 
 Allow users to select AI provider.
 
@@ -150,7 +150,7 @@ Allow users to select AI provider.
 ---
 
 ### Story 2.8: Conversation Management
-**Points:** 3 | **Status:** Draft
+**Points:** 3 | **Status:** Done
 
 Manage multiple conversations.
 

@@ -4,7 +4,9 @@
  */
 
 import * as readline from 'readline';
-import { providerRegistry, type ChatMessage } from '../../core/ai/index.js';
+import { getProvider } from '../get-provider.js';
+import { ConversationMemory } from '../../core/memory/index.js';
+import { loadHistory, addToHistory } from '../history.js';
 import { getSystemPrompt } from '../../core/prompts/system.js';
 import {
   colors,
@@ -16,7 +18,7 @@ import {
   errorMessage,
   successMessage,
 } from '../ui/colors.js';
-import { jarvisThinking, stopSpinner } from '../ui/spinner.js';
+import { renderMarkdown } from '../ui/renderer.js';
 
 /**
  * Start interactive chat session
@@ -28,32 +30,42 @@ export async function startChat(): Promise<void> {
   console.log(colors.muted('  Digite "sair" para encerrar\n'));
 
   // Check provider
-  const provider = providerRegistry.get('ollama');
+  const provider = getProvider();
   if (!provider) {
-    console.log(errorMessage('Nenhum provedor de IA configurado'));
+    console.log(errorMessage('Nenhum provedor configurado. Use: jarvis config setup'));
     return;
   }
 
   // Check availability
   const health = await provider.healthCheck();
   if (!health.healthy) {
-    console.log(errorMessage('Ollama não está rodando!'));
-    console.log(colors.muted('  Inicie com: ollama serve'));
-    console.log(colors.muted('  Baixe um modelo: ollama pull llama3.2'));
+    console.log(errorMessage(`${provider.name} não disponível: ${health.error}`));
     return;
   }
 
-  console.log(successMessage(`Conectado ao Ollama (${health.latencyMs}ms)`));
-  console.log(jarvisSays('Olá! Como posso ajudar?\n'));
+  console.log(successMessage(`Conectado ao ${provider.name} (${health.latencyMs}ms)`));
 
-  // Conversation history
-  const messages: ChatMessage[] = [];
+  // Conversation memory
+  const memory = new ConversationMemory();
   const systemPrompt = getSystemPrompt();
 
-  // Create readline interface
+  // Check for previous conversation
+  if (memory.hasPreviousConversation()) {
+    const summary = memory.getSummary();
+    if (summary.messageCount > 0) {
+      console.log(colors.muted(`  (${summary.messageCount} mensagens da última sessão)`));
+      memory.load();
+    }
+  }
+
+  console.log(jarvisSays('Olá! Como posso ajudar?\n'));
+
+  // Create readline interface with history
   const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout,
+    history: loadHistory(),
+    historySize: 100,
   });
 
   const prompt = () => {
@@ -72,7 +84,8 @@ export async function startChat(): Promise<void> {
         console.clear();
         console.log(jarvisSmall);
         console.log();
-        messages.length = 0; // Clear history
+        memory.clear();
+        console.log(colors.muted('  Histórico limpo.\n'));
         prompt();
         return;
       }
@@ -83,38 +96,35 @@ export async function startChat(): Promise<void> {
         return;
       }
 
-      // Add user message
+      // Save to history
+      addToHistory(trimmed);
+
+      // Get all messages for context
+      const messages = memory.getMessages();
       messages.push({ role: 'user', content: trimmed });
 
-      // Get response with streaming
-      const spinner = jarvisThinking();
+      // Get response
       try {
-        process.stdout.write(`\n${colors.primary('JARVIS:')} `);
-        stopSpinner();
-
         let fullResponse = '';
         for await (const chunk of provider.chatStream(messages, {
           systemPrompt,
           temperature: 0.7,
         })) {
-          process.stdout.write(chunk.content);
           fullResponse += chunk.content;
         }
-        console.log('\n');
 
-        // Add assistant response to history
-        messages.push({ role: 'assistant', content: fullResponse });
+        // Render markdown response
+        console.log(`\n${colors.primary('JARVIS:')}`);
+        console.log(renderMarkdown(fullResponse.trim()));
+
+        // Save exchange to memory
+        memory.addExchange(trimmed, fullResponse);
       } catch (error) {
-        stopSpinner();
-        console.log();
         console.log(
           errorMessage(
             error instanceof Error ? error.message : 'Erro desconhecido'
           )
         );
-        console.log();
-        // Remove failed user message
-        messages.pop();
       }
 
       prompt();

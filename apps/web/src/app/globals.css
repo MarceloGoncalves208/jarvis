@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-core: #00D4FF;
+  --color-bg: #0A1628;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A2638;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0066CC;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00D4FF;
+}
+
+/* Glow effects */
+.glow {
+  box-shadow: 0 0 20px var(--color-core);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px var(--color-core);
+}

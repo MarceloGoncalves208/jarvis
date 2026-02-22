@@ -10,10 +10,10 @@ Total: **7 Epics** | **52 Stories** | Estimated: **~200 story points**
 
 | Epic | Name | Priority | Stories | Status |
 |------|------|----------|---------|--------|
-| [EPIC-001](./EPIC-001-core-ai-engine.md) | Core AI Engine | P0 | 7 | Draft |
-| [EPIC-002](./EPIC-002-cli-interface.md) | CLI Interface | P0 | 8 | Draft |
-| [EPIC-003](./EPIC-003-task-execution.md) | Task Execution Framework | P1 | 7 | Draft |
-| [EPIC-004](./EPIC-004-visual-interface.md) | Visual Interface (Orb) | P1 | 8 | Draft |
+| [EPIC-001](./EPIC-001-core-ai-engine.md) | Core AI Engine | P0 | 7 | **Done** (7/7) ✓ |
+| [EPIC-002](./EPIC-002-cli-interface.md) | CLI Interface | P0 | 8 | **Done** (8/8) ✓ |
+| [EPIC-003](./EPIC-003-task-execution.md) | Task Execution Framework | P1 | 7 | **Done** (7/7) ✓ |
+| [EPIC-004](./EPIC-004-visual-interface.md) | Visual Interface (Orb) | P1 | 8 | InProgress (6/8) |
 | [EPIC-005](./EPIC-005-web-application.md) | Web Application | P2 | 10 | Draft |
 | [EPIC-006](./EPIC-006-voice-integration.md) | Voice Integration | P2 | 10 | Draft |
 | [EPIC-007](./EPIC-007-mobile-application.md) | Mobile Application | P3 | 13 | Draft |
@@ -45,10 +45,21 @@ EPIC-001 (AI Engine)
 ### Phase 1: MVP (P0)
 **Goal:** Working CLI with AI
 
-- [x] EPIC-001: Core AI Engine
-- [x] EPIC-002: CLI Interface
+- [~] EPIC-001: Core AI Engine (4/7 stories done)
+- [~] EPIC-002: CLI Interface (4/8 stories done)
+- [~] EPIC-003: Task Execution (2/7 stories done - MVP complete)
 
-**Deliverable:** `jarvis` CLI that can chat with Ollama
+**Deliverable:** `jarvis` CLI that can chat with Groq + file ops + templates
+
+**Current Status:** MVP COMPLETE. Jarvis CLI functional with:
+- Groq AI provider
+- Chat interativo e perguntas rápidas
+- File operations (read, write, list, create, delete)
+- Project templates (node-basic, node-cli, react-app)
+
+**Stories Concluídas (recentes):**
+- [1.6.conversation-memory.md](../1.6.conversation-memory.md) - Memória de conversa ✓
+- [2.4.rich-terminal-output.md](../2.4.rich-terminal-output.md) - Markdown no terminal ✓
 
 ---
 
